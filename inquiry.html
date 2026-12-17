@@ -108,8 +108,8 @@
       <label for="inq-name">성명 (필수)</label>
       <input class="field" id="inq-name" type="text" placeholder="예: 홍길동">
 
-      <label for="inq-phone">휴대전화 연락처 (필수)</label>
-      <input class="field" id="inq-phone" type="tel" placeholder="예: 010-1234-5678">
+      <label for="inq-phone">휴대전화 연락처 (필수 · 추후 전자서명 본인확인용)</label>
+      <input class="field" id="inq-phone" type="tel" required placeholder="예: 010-1234-5678 (필수)">
 
       <label for="inq-email">이메일 (선택)</label>
       <input class="field" id="inq-email" type="email" placeholder="예: name@example.com">
@@ -203,8 +203,13 @@
           showErr("성명을 입력해 주세요.");
           return;
         }
-        if (!phone && !email) {
-          showErr("휴대전화 연락처 또는 이메일을 입력해 주세요.");
+        const phoneDigits = phone.replace(/\D/g, "");
+        if (!phoneDigits) {
+          showErr("휴대전화 연락처를 필수 입력해 주세요.");
+          return;
+        }
+        if (!/^01[016789]\d{7,8}$/.test(phoneDigits)) {
+          showErr("유효한 휴대전화 번호(예: 010-1234-5678)를 입력해 주세요.");
           return;
         }
         if (/\d{6}\s*-?\s*[1-8]\d{6}/.test([client_name, phone, email, preferred_contact, summary].join(" "))) {
