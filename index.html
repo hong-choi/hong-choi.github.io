@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>법무사 최희홍 사무소 | 비대면 전자위임·민사·등기·상속·회생</title>
+  <meta name="description" content="민사소송·지급명령·가압류·부동산/법인 등기·상속·개인회생. 방문 없이 안전하게 비대면 위임 및 서류 안내를 받으실 수 있습니다.">
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --primary-hover: #0a3861;
+      --accent-soft: #eaf3fb;
+      --badge-bg: #eef6ff;
+      --badge-ink: #0369a1;
+      --kakao-bg: #fee500;
+      --kakao-ink: #191919;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── 상단 네비게이션 ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--primary-hover); }
+
+    /* ── 히어로 배너 ── */
+    .hero {
+      padding: 58px 0 44px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.75rem, 3.3vw, 2.45rem);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-kakao { background: var(--kakao-bg); color: var(--kakao-ink); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .trust-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .trust-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    /* ── 공통 섹션 ── */
+    section { padding: 54px 0; }
+    .sec-head {
+      margin-bottom: 26px;
+    }
+    .sec-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* ── 주요 업무 분야 카드 ── */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .card-icon {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── 비대면 진행 절차 ── */
+    .steps-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--badge-ink);
+      background: var(--badge-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 0.98rem; }
+    .step-card p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+
+    /* ── 온라인 상담 · 오시는 길 ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+    .info-dl {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px 12px;
+      margin: 14px 0 0;
+      font-size: 0.93rem;
+    }
+    .info-dl dt { font-weight: 700; color: var(--muted); }
+    .info-dl dd { margin: 0; }
+    .portal-box {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .small-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 26px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .grid-4, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      nav .hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">⚖</span>
+        <span data-bind="officeName">법무사 최희홍 사무소</span>
+      </a>
+      <nav>
+        <a href="#services" class="hide-mobile">주요 업무</a>
+        <a href="#process" class="hide-mobile">비대면 절차</a>
+        <a href="#contact" class="hide-mobile">오시는 길</a>
+        <a id="nav-inquiry-btn" href="#contact" class="nav-cta">비대면 상담 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 히어로 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">법무사 본직 직접 검토 · 비대면 전자위임 지원</span>
+          <h1>복잡한 소송·등기·상속 서류,<br>방문 없이 안전하게 맡기세요.</h1>
+          <p class="lead">
+            소장·답변서·지급명령부터 부동산·법인 등기, 상속·한정승인, 개인회생까지.
+            사안별 개별 위임과 보안 전자서명으로 투명하고 정확하게 진행합니다.
+          </p>
+          <div class="cta-row">
+            <a id="hero-inquiry-btn" href="#contact" class="btn btn-primary">🌐 비대면 초기 상담 접수</a>
+            <a id="hero-tel-btn" href="tel:010-2340-9362" class="btn btn-outline">📞 전화 상담 (<span data-bind="phone">010-2340-9362</span>)</a>
+            <a id="hero-kakao-btn" href="#contact" class="btn btn-kakao" style="display:none;">💬 카카오톡 상담</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>왜 안전하게 믿고 맡길 수 있나요?</h2>
+          <ul class="trust-list">
+            <li><span>🛡️</span><div><strong>포괄 수임 없는 개별 전자위임</strong><br>사건명·위임 범위·보수를 직접 확인한 뒤 전자서명 및 감사증명서를 발급합니다.</div></li>
+            <li><span>🔐</span><div><strong>외부 클라우드 없는 사무소 직통 보안</strong><br>신분증·기초서류는 해외 클라우드에 남기지 않고 사무소 암호화 저장소로 직접 수취합니다.</div></li>
+            <li><span>⚖️</span><div><strong>서류 작성 vs 제출 대행 투명 분리</strong><br>본인 직접 제출(비용 절감)과 전자소송·등기 제출 대행을 사안에 맞게 선택하실 수 있습니다.</div></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 주요 업무 -->
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <h2>주요 취급 업무</h2>
+          <p>의뢰인의 상황에 맞춰 가장 비용 효율적인 절차를 안내해 드립니다.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">📄</div>
+            <h3>민사소송 · 지급명령 · 가압류</h3>
+            <p>대여금·미수금·임대차 보증금·용역비 청구, 소장·답변서·준비서면·내용증명 작성 및 전자소송 제출 지원.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🏠</div>
+            <h3>부동산 · 근저당 · 가압류 말소 등기</h3>
+            <p>매매·증여·상속 소유권이전등기, 전세권·임차권등기명령, 취득세·등록면허세 사전 산출 및 등기 신청.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🏛️</div>
+            <h3>상속포기 · 한정승인 · 상속재산분할</h3>
+            <p>가족관계 가계도·상속분 정리, 3개월 기한 내 상속포기·한정승인 심판 청구 및 상속등기 일괄 처리.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🏢</div>
+            <h3>법인 설립 · 임원·본점 변경 등기</h3>
+            <p>주식회사·유한회사 설립, 대표이사·이사·감사 중임·취임·사임, 목적·상호·자본금 변경 등기.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔄</div>
+            <h3>개인회생 · 개인파산</h3>
+            <p>부채증명서·재산자료 분석, 채권자목록 및 변제계획안 작성, 보정권고 신속 대응.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📑</div>
+            <h3>강제집행 · 경매 권리분석</h3>
+            <p>채권압류 및 추심명령, 부동산 경매 배당·명도 관련 서류 및 집행 절차 지원.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 비대면 수임 절차 -->
+    <section id="process" class="steps-band">
+      <div class="container">
+        <div class="sec-head">
+          <h2>비대면 상담 · 수임 진행 절차</h2>
+          <p>사건 검토 후 필요한 경우에만 보안 링크를 발급하므로 개인정보가 안전합니다.</p>
+        </div>
+        <div class="grid-4">
+          <div class="step-card">
+            <span class="step-num">STEP 1</span>
+            <h3>초기 상담 접수</h3>
+            <p>성함, 연락처, 간단한 사안만 먼저 남기시면(주민번호 입력 불필요) 법무사가 검토 후 연락드립니다.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 2</span>
+            <h3>예상 비용 · 준비서류 안내</h3>
+            <p>인지·송달료·세금 및 법무사 보수와 준비서류 목록을 카톡·메일로 투명하게 안내합니다.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 3</span>
+            <h3>일회용 보안 전자서명</h3>
+            <p>보내드린 전용 링크에서 본인확인 후 위임 범위 확인, 전자서명 및 기초서류를 암호화 업로드합니다.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 4</span>
+            <h3>서류 완성 · 제출 또는 교부</h3>
+            <p>법원·등기소 전자제출 대행(접수번호 안내) 또는 자가접수 매뉴얼과 완성 서류를 안전하게 교부합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 상담 링크 & 오시는 길 -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="card">
+          <h2>사무소 안내 및 연락처</h2>
+          <p class="small-note">방문 상담을 원하시는 경우 사전에 전화 또는 온라인으로 예약해 주시면 기다림 없이 모십니다.</p>
+          <dl class="info-dl">
+            <dt>사무소명</dt><dd data-bind="officeName">법무사 최희홍 사무소</dd>
+            <dt>대표 법무사</dt><dd data-bind="ownerName">최희홍</dd>
+            <dt>전화</dt><dd><a id="contact-tel-link" href="tel:010-2340-9362" data-bind="phone">010-2340-9362</a></dd>
+            <dt>이메일</dt><dd><a id="contact-email-link" href="mailto:widepizza@nate.com" data-bind="email">widepizza@nate.com</a></dd>
+            <dt>주소</dt><dd data-bind="address">서울특별시 서대문구 통일로 428-1, 3층</dd>
+            <dt>상담 시간</dt><dd data-bind="hours">평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)</dd>
+          </dl>
+        </div>
+
+        <div class="portal-box">
+          <div>
+            <h2 style="margin:0 0 8px; font-size:1.15rem; color:var(--primary);">🌐 비대면 초기 상담 바로가기</h2>
+            <p style="margin:0; font-size:0.93rem; color:var(--ink);">
+              아래 버튼을 누르시면 사무소 비대면 상담 접수 페이지로 연결됩니다.<br>
+              <span class="small-note" id="portal-status-note"></span>
+            </p>
+          </div>
+          <div class="cta-row">
+            <a id="box-inquiry-btn" href="#contact" class="btn btn-primary" style="width:100%;">온라인 초기 상담 접수하기 →</a>
+          </div>
+          <p class="small-note">
+            ※ 부동산 등기 등 법무사법상 본직 대면 본인확인이 필요한 사건은 상담 접수 후 방문·출장 확인 절차로 안내해 드립니다.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong data-bind="officeName">법무사 최희홍 사무소</strong> · 대표 법무사 <span data-bind="ownerName">최희홍</span></div>
+      <div>문의: <span data-bind="phone">010-2340-9362</span> | <span data-bind="email">widepizza@nate.com</span></div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       이 아래 CONFIG 부분만 사무소 실제 정보에 맞게 수정한 뒤 GitHub/Cloudflare에 올리세요.
+       ========================================================================= -->
+  <script>
+    const OFFICE_CONFIG = {
+      officeName: "법무사 최희홍 사무소",
+      ownerName: "최희홍",
+      phone: "010-2340-9362",
+      email: "widepizza@nate.com",
+      address: "서울특별시 서대문구 통일로 428-1, 3층",
+      hours: "평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)",
+      kakaoChatUrl: "",                // 카카오톡 오픈채팅/채널 URL이 있으면 입력 (없으면 버튼 숨김)
+      // 이 앱의 Cloudflare Tunnel 고정 공개 URL (끝에 /inquiry 제외, 예: "https://portal.myoffice.kr")
+      // 아직 고정 도메인이 없으면 빈 문자열("")로 두면 이메일/전화 상담으로 안내됩니다.
+      appPublicBaseUrl: ""
+    };
+
+    (function applyOfficeConfig() {
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const key = el.getAttribute("data-bind");
+        if (OFFICE_CONFIG[key]) el.textContent = OFFICE_CONFIG[key];
+      });
+
+      const telHref = "tel:" + OFFICE_CONFIG.phone.replace(/[^0-9+]/g, "");
+      const mailHref = "mailto:" + OFFICE_CONFIG.email + "?subject=" + encodeURIComponent("[상담 문의] 사건 상담 요청");
+      document.getElementById("hero-tel-btn").href = telHref;
+      document.getElementById("contact-tel-link").href = telHref;
+      document.getElementById("contact-email-link").href = "mailto:" + OFFICE_CONFIG.email;
+
+      const kakaoBtn = document.getElementById("hero-kakao-btn");
+      if (OFFICE_CONFIG.kakaoChatUrl) {
+        kakaoBtn.href = OFFICE_CONFIG.kakaoChatUrl;
+        kakaoBtn.target = "_blank";
+        kakaoBtn.rel = "noopener";
+        kakaoBtn.style.display = "inline-flex";
+      }
+
+      const base = (OFFICE_CONFIG.appPublicBaseUrl || "").trim().replace(/\/+$/, "");
+      const navBtn = document.getElementById("nav-inquiry-btn");
+      const heroBtn = document.getElementById("hero-inquiry-btn");
+      const boxBtn = document.getElementById("box-inquiry-btn");
+      const note = document.getElementById("portal-status-note");
+
+      if (base) {
+        const inquiryUrl = base + "/inquiry";
+        [navBtn, heroBtn, boxBtn].forEach((btn) => {
+          btn.href = inquiryUrl;
+          btn.target = "_blank";
+          btn.rel = "noopener";
+        });
+        note.textContent = "연결 대상: " + inquiryUrl + " (사무소 PC 터널 운영 중 접속 가능)";
+      } else {
+        [navBtn, heroBtn, boxBtn].forEach((btn) => {
+          btn.href = mailHref;
+        });
+        boxBtn.textContent = "이메일로 상담 문의하기 (" + OFFICE_CONFIG.email + ")";
+        note.textContent = "※ Cloudflare Tunnel 고정 URL(appPublicBaseUrl)을 설정하면 온라인 1단계 접수 페이지(/inquiry)로 직통 연결됩니다.";
+      }
+    })();
+  </script>
+</body>
+</html>
