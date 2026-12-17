@@ -482,6 +482,8 @@
       address: "서울특별시 서대문구 통일로 428-1, 3층",
       hours: "평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)",
       kakaoChatUrl: "",                // 카카오톡 오픈채팅/채널 URL이 있으면 입력 (없으면 버튼 숨김)
+      // 24시간 무중단 상담 폼 URL (GitHub Pages 동일 도메인)
+      inquiryPageUrl: "./inquiry.html",
       // 이 앱의 Cloudflare Tunnel 고정 공개 URL (끝에 /inquiry 제외)
       appPublicBaseUrl: "https://sign.choislaw.site"
     };
@@ -507,12 +509,18 @@
       }
 
       const base = (OFFICE_CONFIG.appPublicBaseUrl || "").trim().replace(/\/+$/, "");
+      const inquiryPage = (OFFICE_CONFIG.inquiryPageUrl || "").trim();
       const navBtn = document.getElementById("nav-inquiry-btn");
       const heroBtn = document.getElementById("hero-inquiry-btn");
       const boxBtn = document.getElementById("box-inquiry-btn");
       const note = document.getElementById("portal-status-note");
 
-      if (base) {
+      if (inquiryPage) {
+        [navBtn, heroBtn, boxBtn].forEach((btn) => {
+          btn.href = inquiryPage;
+        });
+        note.textContent = "24시간 언제든 상담 접수가 가능하며, 사무소 운영시간 외 접수 건은 업무 개시 즉시 담당자 앱으로 자동 전달됩니다.";
+      } else if (base) {
         const inquiryUrl = base + "/inquiry";
         [navBtn, heroBtn, boxBtn].forEach((btn) => {
           btn.href = inquiryUrl;

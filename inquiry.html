@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>비대면 초기 상담 접수 · 법무사 최희홍 사무소</title>
+  <style>
+    :root {
+      --bg: #f1f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0f4c81;
+      --accent-hover: #0a365c;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --ok-bd: #a7f3d0;
+      --warn-bg: #fff7ed;
+      --warn-ink: #9a3412;
+      --warn-bd: #fed7aa;
+      --wait-bg: #fefce8;
+      --wait-ink: #854d0e;
+      --wait-bd: #fde047;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    .topbar a {
+      color: var(--accent); text-decoration: none; font-weight: 700;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    h1 { font-size: 1.3rem; margin: 0 0 8px; }
+    label { display: block; font-size: 0.91rem; font-weight: 700; margin: 13px 0 5px; color: var(--ink); }
+    .field {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.98rem; font-family: inherit; background: #fff;
+    }
+    .field:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    textarea.field { min-height: 120px; resize: vertical; }
+    .status-pill {
+      border-radius: 10px; padding: 10px 12px; font-size: 0.87rem; font-weight: 600;
+      margin-bottom: 10px; border: 1px solid var(--border); background: #f8fafc; color: var(--muted);
+    }
+    .status-pill.online { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
+    .status-pill.offline { background: var(--wait-bg); color: var(--wait-ink); border-color: var(--wait-bd); }
+    .notice {
+      background: var(--warn-bg); color: var(--warn-ink);
+      border: 1px solid var(--warn-bd); border-radius: 10px; padding: 10px 12px; font-size: 0.86rem;
+    }
+    .ok-box {
+      background: var(--ok-bg); color: var(--ok-ink);
+      border: 1px solid var(--ok-bd); border-radius: 10px; padding: 16px;
+    }
+    .btn {
+      width: 100%; margin-top: 16px; border: none; border-radius: 10px;
+      padding: 13px 16px; font-size: 1rem; font-weight: 700; cursor: pointer;
+      background: var(--accent); color: #fff;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .err { color: #b91c1c; font-size: 0.9rem; font-weight: 600; margin-top: 10px; }
+    .hidden { display: none !important; }
+    .mini-footer {
+      text-align: center; font-size: 0.83rem; color: var(--muted); padding: 4px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./index.html">← 법무사 최희홍 사무소 홈으로</a>
+      <span>운영시간: 평일 09:00 ~ 18:00</span>
+    </div>
+
+    <div class="card">
+      <h1>1단계 · 비대면 상담 접수</h1>
+      <div class="status-pill" id="conn-pill">⏳ 사무소 상담 서버 연결 상태를 확인하고 있습니다...</div>
+      <div class="notice">
+        본 폼은 24시간 접수가 가능합니다. 사무소 PC가 켜져 있을 때는 즉시 직통 전달되며, 운영시간 외(오프라인)에는 보안 임시 대기열에 저장되어 업무 개시 즉시 담당자 앱으로 자동 전달됩니다.<br>
+        ※ 1단계 접수에는 <b>주민등록번호와 신분증을 절대 입력·첨부하지 마세요.</b> (수임 승인 후 별도 보안 링크 안내)
+      </div>
+    </div>
+
+    <div class="card hidden" id="done-card">
+      <div class="ok-box">
+        <h2 style="margin-top:0;">✔ 상담 접수가 완료되었습니다</h2>
+        <p id="done-text" style="white-space:pre-line; margin-bottom:12px;"></p>
+        <a href="./index.html" style="font-weight:700; color:#065f46;">← 사무소 안내 페이지로 돌아가기</a>
+      </div>
+    </div>
+
+    <div class="card" id="form-card">
+      <label for="inq-name">성명 (필수)</label>
+      <input class="field" id="inq-name" type="text" placeholder="예: 홍길동">
+
+      <label for="inq-phone">휴대전화 연락처 (필수)</label>
+      <input class="field" id="inq-phone" type="tel" placeholder="예: 010-1234-5678">
+
+      <label for="inq-email">이메일 (선택)</label>
+      <input class="field" id="inq-email" type="email" placeholder="예: name@example.com">
+
+      <label for="inq-category">상담 분야</label>
+      <select class="field" id="inq-category">
+        <option value="민사소송(소장·답변서·지급명령)">민사소송(소장·답변서·지급명령) — 서류작성/제출 대행</option>
+        <option value="내용증명·통지서">내용증명·통지서 — 서류작성 한정</option>
+        <option value="개인회생·파산">개인회생·파산 — 서류작성/신청 대리</option>
+        <option value="법인등기·상속등기">법인등기·상속등기 — 서류작성/신청 대리</option>
+        <option value="부동산등기(소유권·근저당)">부동산등기(소유권이전·근저당) — 서류작성/신청 대리 (본직 대면확인 필수)</option>
+        <option value="기타 법률서류">기타 법률서류</option>
+      </select>
+
+      <label for="inq-contact">희망 연락 시간</label>
+      <input class="field" id="inq-contact" type="text" placeholder="예: 평일 오후 2시~5시 / 문자·카톡 우선">
+
+      <label for="inq-summary">간단한 사건 내용</label>
+      <textarea class="field" id="inq-summary" placeholder="상대방과의 관계, 금액, 주요 날짜 등 간단한 개요만 적어 주세요 (주민번호 입력 금지)."></textarea>
+
+      <div class="err hidden" id="inq-err"></div>
+      <button class="btn" id="btn-submit-inq" type="button">📩 상담 접수하기</button>
+    </div>
+
+    <div class="mini-footer">
+      법무사 최희홍 사무소 · 전화 010-2340-9362 · 이메일 widepizza@nate.com
+    </div>
+  </div>
+
+  <script>
+    const INQUIRY_CONFIG = {
+      directBaseUrl: "https://sign.choislaw.site",
+      queueBaseUrl: "https://intake.choislaw.site",
+      directTimeoutMs: 4500,
+      queueTimeoutMs: 9000,
+    };
+
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      let directOnline = false;
+
+      function showErr(msg) {
+        const el = $("inq-err");
+        el.textContent = msg || "";
+        el.classList.toggle("hidden", !msg);
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function checkDirectHealth() {
+        const pill = $("conn-pill");
+        try {
+          const resp = await fetchWithTimeout(
+            INQUIRY_CONFIG.directBaseUrl + "/api/public/health",
+            { method: "GET", cache: "no-store" },
+            3500
+          );
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.ok) {
+            directOnline = true;
+            pill.className = "status-pill online";
+            pill.textContent = "🟢 사무소 PC 실시간 연결 중 — 제출 즉시 담당 법무사 앱으로 직통 전달됩니다.";
+            return;
+          }
+        } catch (_) {}
+        directOnline = false;
+        pill.className = "status-pill offline";
+        pill.textContent = "🌙 현재 사무소 운영시간 외(오프라인 대기 접수 모드) — 접수 내용은 임시 보안 대기열에 저장되며 업무 개시 즉시 자동 전달되어 순차 연락드립니다.";
+      }
+
+      checkDirectHealth();
+
+      $("btn-submit-inq").addEventListener("click", async () => {
+        showErr("");
+        const client_name = ($("inq-name").value || "").trim();
+        const phone = ($("inq-phone").value || "").trim();
+        const email = ($("inq-email").value || "").trim();
+        const matter_category = $("inq-category").value || "일반민사";
+        const preferred_contact = ($("inq-contact").value || "").trim();
+        const summary = ($("inq-summary").value || "").trim();
+
+        if (!client_name) {
+          showErr("성명을 입력해 주세요.");
+          return;
+        }
+        if (!phone && !email) {
+          showErr("휴대전화 연락처 또는 이메일을 입력해 주세요.");
+          return;
+        }
+        if (/\d{6}\s*-?\s*[1-8]\d{6}/.test([client_name, phone, email, preferred_contact, summary].join(" "))) {
+          showErr("1단계 접수에는 주민등록번호를 입력할 수 없습니다.");
+          return;
+        }
+
+        const external_ref = "WEB-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+        const payload = {
+          client_name,
+          phone,
+          email,
+          matter_category,
+          preferred_contact,
+          summary,
+          external_ref,
+        };
+
+        const btn = $("btn-submit-inq");
+        btn.disabled = true;
+        btn.textContent = "전송 중...";
+
+        try {
+          // 1차: 사무소 로컬 PC 앱 직통 전송 시도
+          let shouldFallback = !directOnline;
+          if (directOnline || true) {
+            try {
+              const resp = await fetchWithTimeout(
+                INQUIRY_CONFIG.directBaseUrl + "/api/public/inquiries",
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload),
+                },
+                directOnline ? INQUIRY_CONFIG.directTimeoutMs : 2500
+              );
+              const data = await resp.json().catch(() => ({}));
+              if (resp.ok) {
+                $("form-card").classList.add("hidden");
+                $("done-card").classList.remove("hidden");
+                $("done-text").textContent =
+                  `접수번호: ${data.inquiry_code}\n${data.message || "사무소로 직접 전달되었습니다."}`;
+                return;
+              }
+              if (resp.status >= 400 && resp.status < 500) {
+                throw new Error(data.detail || "입력 내용을 확인해 주세요.");
+              }
+              shouldFallback = true;
+            } catch (directErr) {
+              if (directErr && directErr.message && !/abort|fetch|network|timeout/i.test(directErr.message)) {
+                throw directErr;
+              }
+              shouldFallback = true;
+            }
+          }
+
+          // 2차: 오프라인(앱 OFF) 시 Cloudflare Worker 임시 대기열 저장
+          if (shouldFallback) {
+            const qResp = await fetchWithTimeout(
+              INQUIRY_CONFIG.queueBaseUrl + "/api/inquiry",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+              },
+              INQUIRY_CONFIG.queueTimeoutMs
+            );
+            const qData = await qResp.json().catch(() => ({}));
+            if (!qResp.ok) {
+              throw new Error(qData.detail || "대기 접수 중 오류가 발생했습니다.");
+            }
+            $("form-card").classList.add("hidden");
+            $("done-card").classList.remove("hidden");
+            $("done-text").textContent =
+              `대기 접수번호: ${qData.queue_id}\n${qData.message || "접수가 완료되었습니다. 운영시간에 확인 후 순차 연락드리겠습니다."}`;
+          }
+        } catch (err) {
+          showErr((err && err.message) || "전송 중 오류가 발생했습니다. 급한 용무는 전화(010-2340-9362)로 문의해 주세요.");
+          btn.disabled = false;
+          btn.textContent = "📩 상담 접수하기";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
