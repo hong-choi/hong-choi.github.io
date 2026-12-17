@@ -482,9 +482,8 @@
       address: "서울특별시 서대문구 통일로 428-1, 3층",
       hours: "평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)",
       kakaoChatUrl: "",                // 카카오톡 오픈채팅/채널 URL이 있으면 입력 (없으면 버튼 숨김)
-      // 이 앱의 Cloudflare Tunnel 고정 공개 URL (끝에 /inquiry 제외, 예: "https://portal.myoffice.kr")
-      // 아직 고정 도메인이 없으면 빈 문자열("")로 두면 이메일/전화 상담으로 안내됩니다.
-      appPublicBaseUrl: ""
+      // 이 앱의 Cloudflare Tunnel 고정 공개 URL (끝에 /inquiry 제외)
+      appPublicBaseUrl: "https://sign.choislaw.site"
     };
 
     (function applyOfficeConfig() {
@@ -520,7 +519,7 @@
           btn.target = "_blank";
           btn.rel = "noopener";
         });
-        note.textContent = "연결 대상: " + inquiryUrl + " (사무소 PC 터널 운영 중 접속 가능)";
+        note.textContent = "보안 연결(" + inquiryUrl + ")을 통해 사무소 비대면 접수 시스템으로 안전하게 연결됩니다.";
       } else {
         [navBtn, heroBtn, boxBtn].forEach((btn) => {
           btn.href = mailHref;
