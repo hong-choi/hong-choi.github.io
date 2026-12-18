@@ -224,6 +224,40 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
+    .card-links {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .guide-chip {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--badge-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .guide-chip:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .guides-hub-bar {
+      margin-top: 22px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
     /* ── 비대면 진행 절차 ── */
     .steps-band {
@@ -318,6 +352,7 @@
       </a>
       <nav>
         <a href="#services" class="hide-mobile">주요 업무</a>
+        <a href="./guides/index.html" class="hide-mobile">절차·서류 가이드</a>
         <a href="#process" class="hide-mobile">비대면 절차</a>
         <a href="#contact" class="hide-mobile">오시는 길</a>
         <a id="nav-inquiry-btn" href="#contact" class="nav-cta">비대면 상담 신청</a>
@@ -338,6 +373,7 @@
           </p>
           <div class="cta-row">
             <a id="hero-inquiry-btn" href="#contact" class="btn btn-primary">🌐 비대면 초기 상담 접수</a>
+            <a href="./guides/index.html" class="btn btn-outline">📚 절차 · 준비서류 가이드</a>
             <a id="hero-tel-btn" href="tel:010-2340-9362" class="btn btn-outline">📞 전화 상담 (<span data-bind="phone">010-2340-9362</span>)</a>
             <a id="hero-kakao-btn" href="#contact" class="btn btn-kakao" style="display:none;">💬 카카오톡 상담</a>
           </div>
@@ -364,34 +400,66 @@
         <div class="grid-3">
           <article class="card">
             <div class="card-icon">📄</div>
-            <h3>민사소송 · 지급명령 · 가압류</h3>
-            <p>대여금·미수금·임대차 보증금·용역비 청구, 소장·답변서·준비서면·내용증명 작성 및 전자소송 제출 지원.</p>
+            <h3>민사소송 · 지급명령 · 내용증명</h3>
+            <p>대여금·미수금·임대차 보증금 청구, 지급명령(독촉), 소장·답변서 및 내용증명·최고서 작성.</p>
+            <div class="card-links">
+              <a href="./guides/claim-enforcement.html" class="guide-chip">지급명령 가이드 →</a>
+              <a href="./guides/certified-notice.html" class="guide-chip">내용증명 가이드 →</a>
+            </div>
           </article>
           <article class="card">
             <div class="card-icon">🏠</div>
-            <h3>부동산 · 근저당 · 가압류 말소 등기</h3>
-            <p>매매·증여·상속 소유권이전등기, 전세권·임차권등기명령, 취득세·등록면허세 사전 산출 및 등기 신청.</p>
+            <h3>임차권등기명령 · 부동산 등기</h3>
+            <p>전·월세 보증금 미반환 시 주택·상가 임차권등기명령, 소유권이전·근저당·가압류 말소 등기.</p>
+            <div class="card-links">
+              <a href="./guides/lease-reg-order.html" class="guide-chip">임차권등기명령 가이드 →</a>
+            </div>
           </article>
           <article class="card">
             <div class="card-icon">🏛️</div>
-            <h3>상속포기 · 한정승인 · 상속재산분할</h3>
-            <p>가족관계 가계도·상속분 정리, 3개월 기한 내 상속포기·한정승인 심판 청구 및 상속등기 일괄 처리.</p>
+            <h3>상속포기 · 한정승인 · 가족관계 비송</h3>
+            <p>3개월 내 상속포기·한정승인·특별한정승인, 개명·가족관계등록부 정정·자의 성·본 변경.</p>
+            <div class="card-links">
+              <a href="./guides/inheritance-filing.html" class="guide-chip">상속포기·한정승인 →</a>
+              <a href="./guides/family-registry-nc.html" class="guide-chip">개명·등록정정·성본 →</a>
+            </div>
           </article>
           <article class="card">
             <div class="card-icon">🏢</div>
-            <h3>법인 설립 · 임원·본점 변경 등기</h3>
-            <p>주식회사·유한회사 설립, 대표이사·이사·감사 중임·취임·사임, 목적·상호·자본금 변경 등기.</p>
+            <h3>법인 설립 · 변경 · 해산·지점 등기</h3>
+            <p>대표이사 주소변경, 임원 중임·취임·사임, 본점이전·상호·목적 변경, 10억 미만 설립, 해산·청산·지점 등기.</p>
+            <div class="card-links">
+              <a href="./guides/corp-rep-address.html" class="guide-chip">대표 주소변경 →</a>
+              <a href="./guides/corp-officer-change.html" class="guide-chip">임원변경 →</a>
+              <a href="./guides/corp-head-office-charter.html" class="guide-chip">본점·상호·목적 →</a>
+              <a href="./guides/corp-incorporation.html" class="guide-chip">법인설립 →</a>
+              <a href="./guides/corp-liquidation-branch.html" class="guide-chip">해산·청산·지점 →</a>
+            </div>
           </article>
           <article class="card">
             <div class="card-icon">🔄</div>
             <h3>개인회생 · 개인파산</h3>
             <p>부채증명서·재산자료 분석, 채권자목록 및 변제계획안 작성, 보정권고 신속 대응.</p>
+            <div class="card-links">
+              <a href="./inquiry.html?cat=insolvency" class="guide-chip">개인회생·파산 상담 →</a>
+            </div>
           </article>
           <article class="card">
             <div class="card-icon">📑</div>
-            <h3>강제집행 · 경매 권리분석</h3>
-            <p>채권압류 및 추심명령, 부동산 경매 배당·명도 관련 서류 및 집행 절차 지원.</p>
+            <h3>채권압류 · 추심 · 강제집행</h3>
+            <p>확정판결·지급명령 후 은행 예금·급여·임대차보증금·매출채권 압류 및 추심/전부명령 지원.</p>
+            <div class="card-links">
+              <a href="./guides/claim-enforcement.html" class="guide-chip">채권압류·추심 가이드 →</a>
+            </div>
           </article>
+        </div>
+
+        <div class="guides-hub-bar">
+          <div>
+            <strong style="color:var(--primary); font-size:1.02rem;">📚 신청 전 절차 · 준비서류 · 공과금 미리 확인하기</strong>
+            <div style="font-size:0.88rem; color:var(--muted);">법인등기(5종), 임차권등기명령, 지급명령·채권압류, 상속포기·한정승인, 개명·성본변경, 내용증명 전체 가이드를 한곳에서 확인하세요.</div>
+          </div>
+          <a href="./guides/index.html" class="btn btn-primary" style="padding:10px 18px; font-size:0.9rem;">10대 업무 전체 가이드 보기 →</a>
         </div>
       </div>
     </section>

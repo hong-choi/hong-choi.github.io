@@ -83,7 +83,11 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <a href="./index.html">← 법무사 최희홍 사무소 홈으로</a>
+      <div>
+        <a href="./index.html">← 법무사 최희홍 사무소 홈으로</a>
+        <span style="margin:0 6px; color:#cbd5e1;">|</span>
+        <a href="./guides/index.html">📚 절차·서류 가이드</a>
+      </div>
       <span>운영시간: 평일 09:00 ~ 18:00</span>
     </div>
 
@@ -116,13 +120,23 @@
 
       <label for="inq-category">상담 분야</label>
       <select class="field" id="inq-category">
-        <option value="민사소송(소장·답변서·지급명령)">민사소송(소장·답변서·지급명령) — 서류작성/제출 대행</option>
-        <option value="내용증명·통지서">내용증명·통지서 — 서류작성 한정</option>
+        <option value="민사소송(소장·답변서·지급명령)">민사소송(소장·답변서·지급명령) — 서류작성/제출대행</option>
+        <option value="지급명령·채권압류 추심 — 서류작성/제출대행">지급명령 · 채권압류 및 추심·전부 — 서류작성/제출대행</option>
+        <option value="임차권등기명령(주택·상가) — 서류작성/제출대행">주택 · 상가건물 임차권등기명령 — 서류작성/제출대행</option>
+        <option value="상속포기·한정승인 심판청구 — 서류작성/제출대행">상속포기 · 한정승인 · 특별한정승인 — 서류작성/제출대행</option>
+        <option value="개명·가족관계등록정정·성본변경 — 서류작성/제출대행">개명 · 등록부정정 · 성본변경 · 창설 — 서류작성/제출대행</option>
+        <option value="내용증명·통지서">내용증명·최고서 — 트랙 1 서류작성 한정 (본인 발송)</option>
+        <option value="법인등기(대표이사 주소변경) — 신청대리">법인등기: 대표이사 주소변경 — 신청대리</option>
+        <option value="법인등기(임원 중임·취임·사임·대표변경) — 신청대리">법인등기: 임원 변경(중임·취임·사임) — 신청대리</option>
+        <option value="법인등기(본점이전·상호·사업목적 변경) — 신청대리">법인등기: 본점이전 · 상호 · 사업목적 변경 — 신청대리</option>
+        <option value="법인등기(소규모 주식회사 설립) — 신청대리">법인등기: 소규모 주식회사 설립 — 신청대리</option>
+        <option value="법인등기(해산·청산·계속·지점등기) — 신청대리">법인등기: 해산 · 청산종결 · 회사계속 · 지점 — 신청대리</option>
         <option value="개인회생·파산">개인회생·파산 — 서류작성/신청 대리</option>
-        <option value="법인등기·상속등기">법인등기·상속등기 — 서류작성/신청 대리</option>
+        <option value="법인등기·상속등기">기타 법인등기·상속등기 — 서류작성/신청 대리</option>
         <option value="부동산등기(소유권·근저당)">부동산등기(소유권이전·근저당) — 서류작성/신청 대리 (본직 대면확인 필수)</option>
         <option value="기타 법률서류">기타 법률서류</option>
       </select>
+      <div id="cat-guide-hint" class="small-note hidden" style="margin-top:6px; font-size:0.84rem; color:#0369a1; font-weight:600;"></div>
 
       <label for="inq-contact">희망 연락 시간</label>
       <input class="field" id="inq-contact" type="text" placeholder="예: 평일 오후 2시~5시 / 문자·카톡 우선">
@@ -188,6 +202,81 @@
         pill.textContent = "🌙 현재 사무소 운영시간 외(오프라인 대기 접수 모드) — 접수 내용은 임시 보안 대기열에 저장되며 업무 개시 즉시 자동 전달되어 순차 연락드립니다.";
       }
 
+      function applyCategoryFromQuery() {
+        const params = new URLSearchParams(window.location.search || "");
+        const cat = (params.get("cat") || "").trim();
+        if (!cat) return;
+        const map = {
+          corp_rep_address: {
+            val: "법인등기(대표이사 주소변경) — 신청대리",
+            guide: "./guides/corp-rep-address.html",
+            label: "1. 대표이사 주소변경등기 가이드",
+          },
+          corp_officer_change: {
+            val: "법인등기(임원 중임·취임·사임·대표변경) — 신청대리",
+            guide: "./guides/corp-officer-change.html",
+            label: "2. 법인 임원 변경등기 가이드",
+          },
+          corp_head_office: {
+            val: "법인등기(본점이전·상호·사업목적 변경) — 신청대리",
+            guide: "./guides/corp-head-office-charter.html",
+            label: "3. 본점이전·상호·사업목적 변경 가이드",
+          },
+          corp_incorporation: {
+            val: "법인등기(소규모 주식회사 설립) — 신청대리",
+            guide: "./guides/corp-incorporation.html",
+            label: "4. 소규모 주식회사 설립 가이드",
+          },
+          corp_liquidation: {
+            val: "법인등기(해산·청산·계속·지점등기) — 신청대리",
+            guide: "./guides/corp-liquidation-branch.html",
+            label: "5. 법인 해산·청산·계속·지점 가이드",
+          },
+          lease_reg_order: {
+            val: "임차권등기명령(주택·상가) — 서류작성/제출대행",
+            guide: "./guides/lease-reg-order.html",
+            label: "6. 임차권등기명령 가이드",
+          },
+          claim_enforcement: {
+            val: "지급명령·채권압류 추심 — 서류작성/제출대행",
+            guide: "./guides/claim-enforcement.html",
+            label: "7. 지급명령·채권압류·추심 가이드",
+          },
+          inheritance_filing: {
+            val: "상속포기·한정승인 심판청구 — 서류작성/제출대행",
+            guide: "./guides/inheritance-filing.html",
+            label: "8. 상속포기·한정승인 가이드",
+          },
+          family_registry_nc: {
+            val: "개명·가족관계등록정정·성본변경 — 서류작성/제출대행",
+            guide: "./guides/family-registry-nc.html",
+            label: "9. 개명·등록부정정·성본변경 가이드",
+          },
+          certified_notice: {
+            val: "내용증명·통지서",
+            guide: "./guides/certified-notice.html",
+            label: "10. 내용증명·최고서 가이드",
+          },
+          insolvency: {
+            val: "개인회생·파산",
+            guide: "./guides/index.html",
+            label: "전체 가이드",
+          },
+        };
+        const sel = $("inq-category");
+        const entry = map[cat];
+        if (entry) {
+          sel.value = entry.val;
+          const hint = $("cat-guide-hint");
+          hint.innerHTML = `선택된 안내: <a href="${entry.guide}" style="color:#0f4c81; text-decoration:underline;">${entry.label} 다시 보기 →</a>`;
+          hint.classList.remove("hidden");
+        } else {
+          const found = Array.from(sel.options).find((o) => o.value === cat);
+          if (found) sel.value = found.value;
+        }
+      }
+
+      applyCategoryFromQuery();
       checkDirectHealth();
 
       $("btn-submit-inq").addEventListener("click", async () => {
