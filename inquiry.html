@@ -149,7 +149,7 @@
     </div>
 
     <div class="mini-footer">
-      법무사 최희홍 사무소 · 전화 010-2340-9362 · 이메일 widepizza@nate.com
+      법무사 최희홍 사무소 · 이메일 widepizza@nate.com
     </div>
   </div>
 
@@ -376,7 +376,7 @@
               `대기 접수번호: ${qData.queue_id}\n${qData.message || "접수가 완료되었습니다. 운영시간에 확인 후 순차 연락드리겠습니다."}`;
           }
         } catch (err) {
-          showErr((err && err.message) || "전송 중 오류가 발생했습니다. 급한 용무는 전화(010-2340-9362)로 문의해 주세요.");
+          showErr((err && err.message) || "전송 중 오류가 발생했습니다. 이메일(widepizza@nate.com)로 문의해 주세요.");
           btn.disabled = false;
           btn.textContent = "📩 상담 접수하기";
         }

@@ -375,7 +375,7 @@
           <div class="cta-row">
             <a id="hero-inquiry-btn" href="#contact" class="btn btn-primary">🌐 비대면 초기 상담 접수</a>
             <a href="./guides/index.html" class="btn btn-outline">📚 절차 · 준비서류 가이드</a>
-            <a id="hero-tel-btn" href="tel:010-2340-9362" class="btn btn-outline">📞 전화 상담 (<span data-bind="phone">010-2340-9362</span>)</a>
+            <a id="hero-email-btn" href="mailto:widepizza@nate.com" class="btn btn-outline">✉️ 이메일 문의 (<span data-bind="email">widepizza@nate.com</span>)</a>
             <a id="hero-kakao-btn" href="#contact" class="btn btn-kakao" style="display:none;">💬 카카오톡 상담</a>
           </div>
         </div>
@@ -503,11 +503,10 @@
       <div class="container contact-grid">
         <div class="card">
           <h2>사무소 안내 및 연락처</h2>
-          <p class="small-note">방문 상담을 원하시는 경우 사전에 전화 또는 온라인으로 예약해 주시면 기다림 없이 모십니다.</p>
+          <p class="small-note">방문 상담을 원하시는 경우 사전에 온라인 또는 이메일로 예약해 주시면 기다림 없이 모십니다.</p>
           <dl class="info-dl">
             <dt>사무소명</dt><dd data-bind="officeName">법무사 최희홍 사무소</dd>
             <dt>대표 법무사</dt><dd data-bind="ownerName">최희홍</dd>
-            <dt>전화</dt><dd><a id="contact-tel-link" href="tel:010-2340-9362" data-bind="phone">010-2340-9362</a></dd>
             <dt>이메일</dt><dd><a id="contact-email-link" href="mailto:widepizza@nate.com" data-bind="email">widepizza@nate.com</a></dd>
             <dt>주소</dt><dd data-bind="address">서울특별시 서대문구 통일로 428-1, 3층</dd>
             <dt>상담 시간</dt><dd data-bind="hours">평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)</dd>
@@ -536,7 +535,7 @@
   <footer>
     <div class="container footer-inner">
       <div><strong data-bind="officeName">법무사 최희홍 사무소</strong> · 대표 법무사 <span data-bind="ownerName">최희홍</span></div>
-      <div>문의: <span data-bind="phone">010-2340-9362</span> | <span data-bind="email">widepizza@nate.com</span></div>
+      <div>문의: <span data-bind="email">widepizza@nate.com</span></div>
     </div>
   </footer>
 
@@ -547,7 +546,6 @@
     const OFFICE_CONFIG = {
       officeName: "법무사 최희홍 사무소",
       ownerName: "최희홍",
-      phone: "010-2340-9362",
       email: "widepizza@nate.com",
       address: "서울특별시 서대문구 통일로 428-1, 3층",
       hours: "평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)",
@@ -564,10 +562,8 @@
         if (OFFICE_CONFIG[key]) el.textContent = OFFICE_CONFIG[key];
       });
 
-      const telHref = "tel:" + OFFICE_CONFIG.phone.replace(/[^0-9+]/g, "");
       const mailHref = "mailto:" + OFFICE_CONFIG.email + "?subject=" + encodeURIComponent("[상담 문의] 사건 상담 요청");
-      document.getElementById("hero-tel-btn").href = telHref;
-      document.getElementById("contact-tel-link").href = telHref;
+      document.getElementById("hero-email-btn").href = mailHref;
       document.getElementById("contact-email-link").href = "mailto:" + OFFICE_CONFIG.email;
 
       const kakaoBtn = document.getElementById("hero-kakao-btn");
