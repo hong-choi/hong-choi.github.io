@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개인회생·파산 간이 자가진단 | 법무사 최희홍 사무소</title>
+  <meta name="description" content="2026년 기준중위소득(보건복지부고시 제2025-135호) 기준, 서버 전송 없이 브라우저에서만 확인하는 개인회생·개인파산 간이 자가진단 계산기.">
+  <link rel="stylesheet" href="./guides/guide-common.css">
+  <style>
+    .diag-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .diag-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .diag-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .diag-sub {
+      margin: 0 0 18px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap input[type="number"],
+    .field select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: #fff;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input-wrap input[type="number"] {
+      padding-right: 54px;
+    }
+    .input-wrap input[type="number"]:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    .unit-tag {
+      position: absolute;
+      right: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .live-krw {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+    .radio-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .radio-chip {
+      position: relative;
+      display: block;
+    }
+    .radio-chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .radio-chip span {
+      display: block;
+      text-align: center;
+      padding: 9px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .radio-chip input:checked + span {
+      background: var(--accent-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--accent-soft);
+    }
+    .result-sticky {
+      position: sticky;
+      top: 84px;
+    }
+    .verdict-box {
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .verdict-box.rehab {
+      background: var(--ok-bg);
+      border-color: var(--ok-bd);
+      color: var(--ok-ink);
+    }
+    .verdict-box.bankruptcy {
+      background: var(--track2-bg);
+      border-color: #93c5fd;
+      color: var(--track2-ink);
+    }
+    .verdict-box.review {
+      background: var(--warn-bg);
+      border-color: var(--warn-bd);
+      color: var(--warn-ink);
+    }
+    .verdict-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      opacity: 0.88;
+    }
+    .verdict-title {
+      margin: 4px 0 6px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .verdict-desc {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi-item .k-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .kpi-item .k-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .kpi-item .k-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .check-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .check-list li {
+      margin-bottom: 6px;
+    }
+    .warn-list {
+      margin: 12px 0 0;
+      padding: 12px 14px 12px 30px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      color: #92400e;
+    }
+    .warn-list li {
+      margin-bottom: 4px;
+    }
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .action-row .btn {
+      flex: 1;
+      text-align: center;
+      justify-content: center;
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    details.ref-table {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    details.ref-table summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    table.std-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    table.std-table th,
+    table.std-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    table.std-table th:first-child,
+    table.std-table td:first-child {
+      text-align: center;
+    }
+    table.std-table th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    @media (max-width: 860px) {
+      .diag-layout {
+        grid-template-columns: 1fr;
+      }
+      .result-sticky {
+        position: static;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 480px) {
+      .radio-row {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .action-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">⚖</span>
+        <span data-bind="officeName">법무사 최희홍 사무소</span>
+      </a>
+      <nav>
+        <a href="./index.html" class="hide-mobile">홈</a>
+        <a href="./guides/index.html" class="hide-mobile">절차·서류 가이드</a>
+        <a href="./rehab-check.html" class="hide-mobile" style="color:var(--primary);">간이 자가진단</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="guide-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="./index.html">홈</a> <span>›</span> <span>개인회생·파산 간이 자가진단</span>
+      </div>
+      <div class="privacy-badge">🔒 개인정보 입력 없음 · 100% 브라우저 내부 계산</div>
+      <h1>개인회생 · 파산 간이 자가진단</h1>
+      <p class="lead">
+        별도의 상담 신청이나 정보 전송 없이, <b>2026년 기준중위소득(60%)</b>과 채무 한도를 기준으로
+        본인의 개인회생·파산 가능성과 예상 월 변제액을 가볍게 확인해 보실 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <main class="container guide-main">
+    <div class="diag-layout">
+      <!-- 입력 영역 -->
+      <section class="diag-card" aria-label="진단 조건 입력">
+        <h2>기본 조건 입력</h2>
+        <p class="diag-sub">금액은 <b>만 원</b> 단위로 입력하시면 실시간으로 결과가 계산됩니다.</p>
+
+        <div class="field">
+          <label>정기적 · 계속적 수입 여부</label>
+          <div class="radio-row">
+            <label class="radio-chip">
+              <input type="radio" name="incomeType" value="salary" checked>
+              <span>급여소득 (직장·알바)</span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="incomeType" value="business">
+              <span>영업·프리랜서 소득</span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="incomeType" value="none">
+              <span>정기 수입 없음</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="income-field">
+          <label for="monthlyIncome">
+            월 평균 소득 (세후 기준)
+            <span class="field-hint">상여금·수당 포함 월 평균</span>
+          </label>
+          <div class="input-wrap">
+            <input id="monthlyIncome" type="number" min="0" step="10" value="250" inputmode="numeric">
+            <span class="unit-tag">만원</span>
+          </div>
+          <div class="live-krw" id="monthlyIncomeHint"></div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-target="monthlyIncome" data-val="180">180만</button>
+            <button type="button" class="preset-btn" data-target="monthlyIncome" data-val="250">250만</button>
+            <button type="button" class="preset-btn" data-target="monthlyIncome" data-val="320">320만</button>
+            <button type="button" class="preset-btn" data-target="monthlyIncome" data-val="400">400만</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="household">
+            인정 가구원 수 (본인 포함)
+            <span class="field-hint">미성년 자녀 등 피부양자 포함</span>
+          </label>
+          <select id="household">
+            <option value="1" selected>1인 가구 (생계비 1,538,543원)</option>
+            <option value="2">2인 가구 (생계비 2,519,575원)</option>
+            <option value="3">3인 가구 (생계비 3,215,422원)</option>
+            <option value="4">4인 가구 (생계비 3,896,843원)</option>
+            <option value="5">5인 가구 (생계비 4,534,031원)</option>
+            <option value="6">6인 가구 (생계비 5,133,571원)</option>
+            <option value="7">7인 가구 (생계비 5,709,090원)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="unsecuredDebt">
+            무담보 채무 총액 (원금 + 이자)
+            <span class="field-hint">신용대출·카드·차용금 등</span>
+          </label>
+          <div class="input-wrap">
+            <input id="unsecuredDebt" type="number" min="0" step="100" value="5000" inputmode="numeric">
+            <span class="unit-tag">만원</span>
+          </div>
+          <div class="live-krw" id="unsecuredDebtHint"></div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-target="unsecuredDebt" data-val="3000">3천만</button>
+            <button type="button" class="preset-btn" data-target="unsecuredDebt" data-val="5000">5천만</button>
+            <button type="button" class="preset-btn" data-target="unsecuredDebt" data-val="10000">1억</button>
+            <button type="button" class="preset-btn" data-target="unsecuredDebt" data-val="20000">2억</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="securedDebt">
+            담보 채무 총액 (선택)
+            <span class="field-hint">주택담보대출·전세권 등</span>
+          </label>
+          <div class="input-wrap">
+            <input id="securedDebt" type="number" min="0" step="100" value="0" inputmode="numeric">
+            <span class="unit-tag">만원</span>
+          </div>
+          <div class="live-krw" id="securedDebtHint"></div>
+        </div>
+
+        <div class="field">
+          <label for="assets">
+            본인 명의 재산 순가치 (선택)
+            <span class="field-hint">담보대출 뺀 부동산·보증금·예금·차량 등</span>
+          </label>
+          <div class="input-wrap">
+            <input id="assets" type="number" min="0" step="100" value="0" inputmode="numeric">
+            <span class="unit-tag">만원</span>
+          </div>
+          <div class="live-krw" id="assetsHint"></div>
+        </div>
+
+        <div class="field">
+          <label for="pastDischarge">최근 면책 결정 이력</label>
+          <select id="pastDischarge">
+            <option value="none" selected>없음 (또는 7년 이상 경과)</option>
+            <option value="rehab_5">개인회생 면책 후 5년 미만</option>
+            <option value="bank_5">개인파산 면책 후 5년 미만</option>
+            <option value="bank_7">개인파산 면책 후 5년~7년 미만</option>
+          </select>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="btn-reset" class="btn btn-outline">초기화</button>
+        </div>
+      </section>
+
+      <!-- 결과 영역 -->
+      <section class="diag-card result-sticky" aria-live="polite" aria-label="간이 진단 결과">
+        <div id="verdictBox" class="verdict-box rehab">
+          <div class="verdict-label">1차 간이 진단 결과</div>
+          <div class="verdict-title" id="verdictTitle">계산 중…</div>
+          <p class="verdict-desc" id="verdictDesc"></p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <div class="k-label">월 인정 생계비 (2026)</div>
+            <div class="k-value" id="kpiLiving">-</div>
+            <div class="k-sub" id="kpiLivingSub">기준중위소득 60%</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">예상 월 변제액 (가용소득)</div>
+            <div class="k-value" id="kpiMonthly">-</div>
+            <div class="k-sub" id="kpiMonthlySub">월 소득 − 인정 생계비</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">참고 변제기간</div>
+            <div class="k-value" id="kpiMonths">-</div>
+            <div class="k-sub" id="kpiMonthsSub">기본 36개월 (최장 60개월)</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">예상 총 변제액 / 변제율</div>
+            <div class="k-value" id="kpiTotal">-</div>
+            <div class="k-sub" id="kpiRateSub">무담보 채무 원리금 기준</div>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 8px; font-size:0.95rem; color:var(--primary);">점검 상세</h3>
+        <ul class="check-list" id="reasonList"></ul>
+
+        <ul class="warn-list" id="warnList" style="display:none;"></ul>
+
+        <div class="action-row">
+          <button type="button" id="btn-copy-result" class="btn btn-outline">📋 결과 텍스트 복사</button>
+        </div>
+      </section>
+    </div>
+
+    <details class="ref-table">
+      <summary>📊 2026년 가구원 수별 기준중위소득 및 개인회생 생계비(60%) 참고표 보기</summary>
+      <div class="table-wrap">
+        <table class="std-table">
+          <thead>
+            <tr>
+              <th>가구원 수</th>
+              <th>기준중위소득 (100%)</th>
+              <th>개인회생 생계비 (60%)</th>
+            </tr>
+          </thead>
+          <tbody id="medianTableBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0; font-size:0.8rem; color:var(--muted);">
+        출처: 보건복지부고시 제2025-135호(2026년 기준중위소득). 배우자 소득이 있는 경우 미성년 자녀 등 피부양자 인정 비율은
+        법원 실무준칙에 따라 달라질 수 있습니다.
+      </p>
+    </details>
+
+    <section class="g-section" style="margin-top:20px;">
+      <div class="callout warn">
+        <strong class="ctitle">⚠️ 이용 안내 (법적 효력 없음 · 참고용 모의계산)</strong>
+        <ul>
+          <li>입력하신 숫자는 <b>방문자의 브라우저 안에서만 계산</b>되며 서버로 전송되거나 저장되지 않습니다.</li>
+          <li>실제 개인회생 인가 여부 및 월 변제액은 <b>추가생계비(주거비·의료비·양육비 등)</b>, <b>청산가치 산정(배우자 재산·퇴직금·보험 해약환급금 등)</b>, <b>회생위원 보수</b> 및 관할 회생법원 실무준칙에 따라 달라질 수 있습니다.</li>
+          <li>조세·건강보험료·벌금·고의 불법행위 손해배상·양육비 등 <b>비면책채권</b>은 면책 후에도 남습니다.</li>
+          <li>채무 한도 기준: <b>무담보 채무 10억 원 이하</b> 및 <b>담보 채무 15억 원 이하</b> (채무자 회생 및 파산에 관한 법률 제579조 제1호).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong data-bind="officeName">법무사 최희홍 사무소</strong> · 대표 법무사 <span data-bind="ownerName">최희홍</span></div>
+      <div>문의: <span data-bind="phone">010-2340-9362</span> | <span data-bind="email">widepizza@nate.com</span></div>
+    </div>
+  </footer>
+
+  <script src="./guides/guide-common.js"></script>
+  <script>
+    (function () {
+      // 2026년 기준중위소득 (보건복지부고시 제2025-135호)
+      const MEDIAN_2026 = {
+        1: 2564238,
+        2: 4199292,
+        3: 5359036,
+        4: 6494738,
+        5: 7556719,
+        6: 8555952,
+        7: 9515150,
+      };
+      const LIVING_RATIO = 0.6;
+      const UNSECURED_LIMIT = 1000000000; // 10억
+      const SECURED_LIMIT = 1500000000;   // 15억
+      const BASE_MONTHS = 36;
+      const MAX_MONTHS = 60;
+      const ANNUAL_DISCOUNT = 0.05;
+      const ACCUMULATION_MONTHS = 3;
+
+      const $ = (id) => document.getElementById(id);
+      const fmtWon = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+      const fmtMan = (n) => {
+        if (!n) return "0원";
+        const eok = Math.floor(n / 100000000);
+        const man = Math.floor((n % 100000000) / 10000);
+        if (eok > 0 && man > 0) return `${eok}억 ${man.toLocaleString("ko-KR")}만 원`;
+        if (eok > 0) return `${eok}억 원`;
+        return `${man.toLocaleString("ko-KR")}만 원`;
+      };
+
+      function livingCost(household) {
+        return Math.round((MEDIAN_2026[household] || MEDIAN_2026[1]) * LIVING_RATIO);
+      }
+
+      // 변제예정액표 작성례 방식 근사 현재가치 계수 (적립 3개월 + 잔여기간 월 라이프니츠)
+      function pvFactor(months) {
+        const acc = Math.min(months, ACCUMULATION_MONTHS);
+        const rest = Math.max(0, months - acc);
+        const r = ANNUAL_DISCOUNT / 12;
+        if (rest === 0) return acc;
+        return acc + (1 - Math.pow(1 + r, -rest)) / r;
+      }
+
+      // 최저변제액 기준 (일반 실무 안내식)
+      function minRepayment(unsecured) {
+        if (unsecured <= 0) return 0;
+        if (unsecured < 50000000) return Math.round(unsecured * 0.05);
+        return Math.round(unsecured * 0.03 + 1000000);
+      }
+
+      function renderMedianTable() {
+        const tbody = $("medianTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = Object.keys(MEDIAN_2026).map((k) => {
+          const h = Number(k);
+          return `<tr>
+            <td>${h}인 가구</td>
+            <td>${fmtWon(MEDIAN_2026[h])}</td>
+            <td><strong>${fmtWon(livingCost(h))}</strong></td>
+          </tr>`;
+        }).join("");
+      }
+
+      let lastSummaryText = "";
+
+      function calculate() {
+        const incomeTypeEl = document.querySelector('input[name="incomeType"]:checked');
+        const incomeType = incomeTypeEl ? incomeTypeEl.value : "salary";
+        const hasRegularIncome = incomeType !== "none";
+
+        const incomeMan = Math.max(0, Number($("monthlyIncome").value) || 0);
+        const unsecuredMan = Math.max(0, Number($("unsecuredDebt").value) || 0);
+        const securedMan = Math.max(0, Number($("securedDebt").value) || 0);
+        const assetsMan = Math.max(0, Number($("assets").value) || 0);
+        const household = Number($("household").value) || 1;
+        const past = $("pastDischarge").value;
+
+        const monthlyIncome = hasRegularIncome ? incomeMan * 10000 : 0;
+        const unsecured = unsecuredMan * 10000;
+        const secured = securedMan * 10000;
+        const totalDebt = unsecured + secured;
+        const assets = assetsMan * 10000;
+
+        $("income-field").style.opacity = hasRegularIncome ? "1" : "0.45";
+        $("monthlyIncome").disabled = !hasRegularIncome;
+
+        $("monthlyIncomeHint").textContent = hasRegularIncome ? `= 월 ${fmtMan(monthlyIncome)}` : "정기 수입 없음 선택됨";
+        $("unsecuredDebtHint").textContent = unsecured ? `= ${fmtMan(unsecured)}` : "";
+        $("securedDebtHint").textContent = secured ? `= ${fmtMan(secured)}` : "";
+        $("assetsHint").textContent = assets ? `= ${fmtMan(assets)}` : "";
+
+        const living = livingCost(household);
+        const disposable = hasRegularIncome ? Math.max(0, monthlyIncome - living) : 0;
+        const minRep = minRepayment(unsecured);
+
+        const reasons = [];
+        const warnings = [];
+        let rehabOk = true;
+        let bankruptcyOk = true;
+
+        // 1. 채무 한도
+        if (unsecured > UNSECURED_LIMIT) {
+          rehabOk = false;
+          reasons.push(`무담보 채무(${fmtMan(unsecured)})가 개인회생 한도(10억 원)를 초과합니다.`);
+        }
+        if (secured > SECURED_LIMIT) {
+          rehabOk = false;
+          reasons.push(`담보 채무(${fmtMan(secured)})가 개인회생 한도(15억 원)를 초과합니다.`);
+        }
+
+        // 2. 면책 이력
+        if (past === "rehab_5") {
+          rehabOk = false;
+          bankruptcyOk = false;
+          reasons.push("이전 개인회생 면책 확정 후 5년이 지나지 않아 재신청이 제한될 수 있습니다.");
+        } else if (past === "bank_5") {
+          rehabOk = false;
+          bankruptcyOk = false;
+          reasons.push("이전 개인파산 면책 확정 후 5년이 지나지 않아 개인회생·파산 모두 제한될 수 있습니다.");
+        } else if (past === "bank_7") {
+          bankruptcyOk = false;
+          warnings.push("이전 개인파산 면책 확정 후 7년이 지나지 않아 파산 재면책이 제한될 수 있습니다.");
+        }
+
+        // 3. 정기 수입
+        if (!hasRegularIncome) {
+          rehabOk = false;
+          reasons.push("정기적·계속적 수입이 없어 개인회생 신청 자격이 충족되지 않습니다.");
+        }
+
+        // 4. 변제기간·가능성 산정 (단순화 모델)
+        let chosenMonths = null;
+        let totalPay = 0;
+        let rate = 0;
+
+        if (totalDebt === 0) {
+          rehabOk = false;
+          bankruptcyOk = false;
+          reasons.push("무담보 또는 담보 채무 금액을 입력해 주세요.");
+        } else if (assets >= totalDebt) {
+          rehabOk = false;
+          bankruptcyOk = false;
+          reasons.push("보유 재산 순가치가 전체 채무보다 크거나 같아 회생·파산 실익이 낮습니다.");
+        } else if (hasRegularIncome) {
+          if (disposable <= 0) {
+            rehabOk = false;
+            reasons.push(`월 소득(${fmtWon(monthlyIncome)})이 2026년 ${household}인 가구 인정 생계비(${fmtWon(living)}) 이하라 가용소득이 없습니다.`);
+          } else {
+            // 청산가치 및 최저변제액 충족 여부 (기본 36개월 -> 미달 시 최장 60개월 확인)
+            const needTotalBase = Math.max(minRep, assets);
+            const pv36 = disposable * pvFactor(BASE_MONTHS);
+            const tot36 = disposable * BASE_MONTHS;
+            if (tot36 >= minRep && (assets === 0 || pv36 >= assets)) {
+              chosenMonths = BASE_MONTHS;
+              totalPay = tot36;
+              reasons.push(`기본 36개월간 월 약 ${fmtWon(disposable)} 변제 시 최저변제액 및 청산가치 기준을 충족합니다.`);
+            } else {
+              // 36~60개월 사이 최소 충족 개월 수 탐색
+              let found = null;
+              for (let m = BASE_MONTHS + 1; m <= MAX_MONTHS; m++) {
+                const totM = disposable * m;
+                const pvM = disposable * pvFactor(m);
+                if (totM >= minRep && (assets === 0 || pvM >= assets)) {
+                  found = m;
+                  break;
+                }
+              }
+              if (found) {
+                chosenMonths = found;
+                totalPay = disposable * found;
+                reasons.push(`청산가치 또는 최저변제액 충족을 위해 변제기간을 약 ${found}개월로 연장하는 방안을 검토해 볼 수 있습니다.`);
+              } else {
+                rehabOk = false;
+                chosenMonths = MAX_MONTHS;
+                totalPay = disposable * MAX_MONTHS;
+                const requiredMonthly = Math.ceil(Math.max(
+                  minRep / MAX_MONTHS,
+                  assets > 0 ? assets / pvFactor(MAX_MONTHS) : 0
+                ));
+                reasons.push(`최장 60개월 변제 시에도 최저변제액(${fmtWon(minRep)}) 또는 청산가치(${fmtWon(assets)})에 미달합니다.`);
+                reasons.push(`참고: 60개월 기준 월 약 ${fmtWon(requiredMonthly)} 이상의 가용소득(또는 재산처분 병행)이 필요합니다.`);
+              }
+            }
+          }
+        }
+
+        if (unsecured > 0 && totalPay > 0) {
+          rate = Math.min(1, totalPay / unsecured);
+        }
+
+        // 5. 판정 결과
+        const box = $("verdictBox");
+        box.className = "verdict-box";
+        let verdict = "";
+        let desc = "";
+
+        if (totalDebt === 0) {
+          box.classList.add("review");
+          verdict = "채무 금액 입력 필요";
+          desc = "왼쪽에 무담보 또는 담보 채무 금액을 입력하시면 바로 계산됩니다.";
+        } else if (assets >= totalDebt) {
+          box.classList.add("review");
+          verdict = "전문가 세부 검토 필요";
+          desc = "재산 처분만으로 채무를 감당할 수 있는 수준으로 보입니다. 실제 처분가치·담보관계를 확인해 보세요.";
+        } else if (rehabOk) {
+          box.classList.add("rehab");
+          verdict = "개인회생 검토 가능";
+          desc = `정기 수입과 채무 한도 기준을 충족합니다. 예상 월 변제액은 약 ${fmtWon(disposable)} (${chosenMonths}개월 기준)입니다.`;
+        } else if (bankruptcyOk) {
+          box.classList.add("bankruptcy");
+          verdict = "개인파산 · 면책 검토 대상";
+          desc = "현재 입력 조건으로는 개인회생 요건 충족이 어렵습니다. 지급불능 상태라면 개인파산·면책을 검토할 수 있습니다.";
+          if (assets > 0) {
+            warnings.push(`개인파산 진행 시 청산가치 상당 재산(약 ${fmtMan(assets)})이 환가되어 배당될 수 있습니다.`);
+          }
+        } else {
+          box.classList.add("review");
+          verdict = "전문가 세부 검토 필요";
+          desc = "채무 한도 초과, 최근 면책 이력 또는 변제 요건 미달로 인해 개별 사안에 대한 정밀 검토가 필요합니다.";
+        }
+
+        // 일반 주의사항
+        if (secured > 0) {
+          warnings.push("담보 채무(별제권)는 원칙적으로 개인회생 변제계획과 별도로 변제하거나 담보 실행 대상이 됩니다.");
+        }
+        if (assets > 0 && rehabOk) {
+          warnings.push("청산가치(재산 순가치)는 현재가치 할인율(연 5% 근사)을 적용해 참고 산정했으며, 실제 금액은 회생위원 보수 등에 따라 달라집니다.");
+        }
+        if (incomeType === "business") {
+          warnings.push("영업·프리랜서 소득자는 매출이 아닌 필요경비·세금 차감 후 순소득을 기준으로 산정합니다.");
+        }
+
+        // DOM 반영
+        $("verdictTitle").textContent = verdict;
+        $("verdictDesc").textContent = desc;
+
+        $("kpiLiving").textContent = fmtWon(living);
+        $("kpiLivingSub").textContent = `${household}인 가구 기준중위소득 60%`;
+
+        $("kpiMonthly").textContent = hasRegularIncome ? fmtWon(disposable) : "0원";
+        $("kpiMonthlySub").textContent = hasRegularIncome
+          ? (disposable > 0 ? "월 소득 − 인정 생계비" : "소득 ≤ 인정 생계비")
+          : "정기 수입 없음";
+
+        $("kpiMonths").textContent = chosenMonths ? `${chosenMonths}개월` : "-";
+        $("kpiMonthsSub").textContent = chosenMonths === 36 ? "기본 변제기간" : (chosenMonths ? "연장 검토 기간" : "해당 없음");
+
+        $("kpiTotal").textContent = (chosenMonths && totalPay > 0)
+          ? fmtMan(Math.min(totalPay, unsecured > 0 ? unsecured : totalPay))
+          : "-";
+        $("kpiRateSub").textContent = (unsecured > 0 && chosenMonths && totalPay > 0)
+          ? `무담보 채무 대비 약 ${(rate * 100).toFixed(1)}%`
+          : "무담보 채무 원리금 기준";
+
+        $("reasonList").innerHTML = reasons.map((r) => `<li>${r}</li>`).join("") || "<li>입력하신 조건으로 기본 요건을 점검했습니다.</li>";
+
+        const warnEl = $("warnList");
+        if (warnings.length) {
+          warnEl.style.display = "block";
+          warnEl.innerHTML = warnings.map((w) => `<li>${w}</li>`).join("");
+        } else {
+          warnEl.style.display = "none";
+          warnEl.innerHTML = "";
+        }
+
+        lastSummaryText = [
+          "[개인회생·파산 간이 자가진단 결과 (2026 기준)]",
+          `- 판정: ${verdict}`,
+          `- 가구원 수: ${household}인 / 월 인정 생계비: ${fmtWon(living)}`,
+          `- 월 소득: ${hasRegularIncome ? fmtWon(monthlyIncome) : "없음"} / 예상 월 변제액: ${fmtWon(disposable)}`,
+          `- 무담보 채무: ${fmtMan(unsecured)} / 담보 채무: ${fmtMan(secured)} / 재산 순가치: ${fmtMan(assets)}`,
+          chosenMonths ? `- 참고 변제기간: ${chosenMonths}개월 (참고 변제율 약 ${(rate * 100).toFixed(1)}%)` : "",
+          "※ 본 결과는 브라우저 내 참고용 모의계산이며 법적 효력이 없습니다.",
+        ].filter(Boolean).join("\n");
+      }
+
+      // 이벤트 연결
+      document.querySelectorAll('input[name="incomeType"]').forEach((el) => {
+        el.addEventListener("change", calculate);
+      });
+      ["monthlyIncome", "household", "unsecuredDebt", "securedDebt", "assets", "pastDischarge"].forEach((id) => {
+        $(id).addEventListener("input", calculate);
+        $(id).addEventListener("change", calculate);
+      });
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = $(btn.dataset.target);
+          if (target && !target.disabled) {
+            target.value = btn.dataset.val;
+            calculate();
+          }
+        });
+      });
+      $("btn-reset").addEventListener("click", () => {
+        document.querySelector('input[name="incomeType"][value="salary"]').checked = true;
+        $("monthlyIncome").value = 250;
+        $("household").value = "1";
+        $("unsecuredDebt").value = 5000;
+        $("securedDebt").value = 0;
+        $("assets").value = 0;
+        $("pastDischarge").value = "none";
+        calculate();
+      });
+      $("btn-copy-result").addEventListener("click", async () => {
+        const btn = $("btn-copy-result");
+        try {
+          await navigator.clipboard.writeText(lastSummaryText);
+          const old = btn.textContent;
+          btn.textContent = "✔ 복사되었습니다";
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        } catch (_) {
+          window.prompt("아래 결과를 복사하세요:", lastSummaryText);
+        }
+      });
+
+      renderMedianTable();
+      calculate();
+    })();
+  </script>
+</body>
+</html>
