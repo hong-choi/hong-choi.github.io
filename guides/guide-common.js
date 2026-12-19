@@ -2,7 +2,6 @@
   const OFFICE_CONFIG = {
     officeName: "법무사 최희홍 사무소",
     ownerName: "최희홍",
-    phone: "010-2340-9362",
     email: "widepizza@nate.com",
     address: "서울특별시 서대문구 통일로 428-1, 3층",
     hours: "평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)",
